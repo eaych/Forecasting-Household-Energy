@@ -31,6 +31,8 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
+RANDOM_SEED = 123
+
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"
 CLEANED_DATA_DIR = DATA_DIR / "cleaned"
@@ -63,6 +65,8 @@ def unify_and_prep():
     
     print("Splitting buildings into Learn, Fine-Tune, and Test...")
     unique_buildings = merged_df['CUSTOMER_ID'].unique()
+
+    np.random.default_rng(RANDOM_SEED)
     np.random.shuffle(unique_buildings)
     
     n = len(unique_buildings)
