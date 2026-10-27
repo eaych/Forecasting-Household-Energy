@@ -31,7 +31,7 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
-RANDOM_SEED = 123
+RANDOM_SEED = 42
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"
