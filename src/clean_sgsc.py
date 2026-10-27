@@ -9,9 +9,10 @@ data/cleaned/sgsc_cleaned.csv: a long-format dataset with one row per customer a
 sgsc_cleaned.csv:
 
  Column            Description
- CUSTOMER_ID       customer or building identifier                             
- KWH_READING       electricity usage in kilowatt-hours for the interval        
+ CUSTOMER_ID       customer or building identifier
+ KWH_READING       electricity usage in kilowatt-hours for the interval
  DATETIME_30MIN    timestamp rounded to the nearest 30-minute settlement period
+ DWELLING_TYPE     dwelling type (1 = house, 0 = unit)
 """
 
 import pandas as pd
@@ -62,6 +63,16 @@ def clean_sgsc(sample_size=1500):
     # Downcast data types to significantly reduce file size and RAM usage
     long_df['CUSTOMER_ID'] = long_df['CUSTOMER_ID'].astype(np.int32)
     long_df['KWH_READING'] = long_df['KWH_READING'].astype(np.float32)
+
+    print("Adding dwelling type from the demographic lookup...")
+    lookup_path = RAW_DATA_DIR / "sgsc" / "index files" / "demographic_lookup_3_groups.csv"
+    dwelling_df = pd.read_csv(
+        lookup_path,
+        usecols=['customer_ID', 'ASSRTD_DWELLING_TYPE_CD']
+    ).rename(columns={'customer_ID': 'CUSTOMER_ID', 'ASSRTD_DWELLING_TYPE_CD': 'DWELLING_TYPE'})
+    dwelling_df['CUSTOMER_ID'] = dwelling_df['CUSTOMER_ID'].astype(np.int32)
+    dwelling_df['DWELLING_TYPE'] = dwelling_df['DWELLING_TYPE'].map({'NotUnit': 1, 'Unit': 0})
+    long_df = long_df.merge(dwelling_df, on='CUSTOMER_ID', how='left', validate='many_to_one')
     
     print("Converting timestamps to 30-minute intervals...")
     # Convert to datetime and round to 30 mins to align with AEMO

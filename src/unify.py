@@ -13,7 +13,8 @@ data_learn.csv / data_finetune.csv / data_test.csv:
 
  Column            Description
  DATETIME_30MIN    timestamp aligned across market and customer readings       
- CUSTOMER_ID       customer or building identifier                             
+ CUSTOMER_ID       customer or building identifier           
+ DWELLING TYPE     dwelling type (1 = house, 0 = unit)                  
  KWH_READING       customer electricity usage in kWh                           
  PRICE_AUD_MWH     regional price in AUD per MWh                               
  DEMAND_MW         total national demand in MW                                 

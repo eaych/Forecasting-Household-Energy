@@ -8,6 +8,7 @@ The training, validation, and test files created by `src/unify.py` are the prima
 | --- | --- |
 | `DATETIME_30MIN` | Timestamp for the 30-minute interval shared across the SGSC and AEMO datasets. |
 | `CUSTOMER_ID` | Unique identifier for the customer or building in the SGSC dataset. |
+| `DWELLING_TYPE` | Dwelling type, where House = 1, Unit = 0 | 
 | `KWH_READING` | Electricity consumption for that customer during the interval, measured in kWh. |
 | `PRICE_AUD_MWH` | Regional reference price in Australian dollars per megawatt-hour. |
 | `DEMAND_MW` | Total regional electricity demand in megawatts. |
