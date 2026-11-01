@@ -36,13 +36,13 @@ pip install pandas numpy requests
 
 ## Usage
 
-1. Download source AEMO and SGSC data
+1. a) Download source AEMO and SGSC data
    ```bash
    python src/fetch_aemo.py
    ```
    This fetches monthly AEMO price-and-demand CSVs and saves the raw output to `data/raw/aemo_nsw_2013.csv`.
 
-   Download the SGSC Dataset: https://data.mendeley.com/datasets/zm4f727vvr/1
+   b) Download the SGSC Dataset: https://data.mendeley.com/datasets/zm4f727vvr/1
     - SGSC data should be downloaded and unzipped into `data/raw/sgsc/`.
         - SGSC raw interval-load data should remain under `data/raw/sgsc/interval load data/data_3_groups.csv`.
         - Supporting SGSC index files should remain under `data/raw/sgsc/index files/`.
