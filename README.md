@@ -23,7 +23,7 @@ Additional info is provided in each file.
 
 ## Modelling
 
-
+The modelling pipeline in [`oscar_modelling/`](oscar_modelling/) uses LightGBM and XGBoost to forecast half-hourly household electricity consumption at lead times of **1 hour, 3 days and 1 week**. Both models are compared with a simple baseline that repeats the reading from the same lead time earlier. Training, tuning and testing use separate household groups, with MAE and RMSE averaged equally across households. See the [modelling README](oscar_modelling/README.md) for setup, running instructions and output details.
 
 ## Data sources and attribution
 
