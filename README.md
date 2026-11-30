@@ -2,6 +2,8 @@
 
 A machine learning pipeline that forecasts half-hourly residential electricity consumption for households with no prior training history, evaluated across short and medium term lead times (1 hour, 3 days, and 1 week ahead).
 
+See `Report.pdf` for a formal write up.
+
 ## Overview
 
 This project investigates the "cross-household generalisation gap", determining whether gradient-boosted decision trees trained on historical smart-meter data can accurately forecast demand for entirely unseen households using only recent consumption readings and calendar features.
@@ -18,8 +20,6 @@ This project investigates the "cross-household generalisation gap", determining 
 - **Accuracy:** Outperformed simple historical baselines by 19% (1 hour), 23% (3 days), and 19.5% (1 week) in mean absolute error across unseen test households.
 - **Robustness:** Achieved superior accuracy on 28 out of 30 previously unseen test households.
 - **Insights:** Demonstrated strong capability in predicting demand timing and peak structure, while identifying challenges in magnitude estimation and budgeting for steady baseline households.
-
-See `Report.pdf` for a formal write up.
 
 ## Data preparation
 
